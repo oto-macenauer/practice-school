@@ -2,10 +2,14 @@ const { test, expect } = require("@playwright/test");
 const { createProfile, startItem, finishRun } = require("../helpers");
 
 // Říjen–listopad content for 3rd grade: Čeština (být × bít, vyjmenovaná slova po B,
-// opakování, čtvrtletní písemka) and Matematika (závorky, slovní úlohy, geometrie, písemka).
+// po L, testy z vyjmenovaných slov, rýmy, opakování, čtvrtletní písemka) and Matematika (závorky, slovní úlohy, geometrie, písemka).
 const ITEMS = [
   "3-cestina-byt-bit",
   "3-cestina-vyjmenovana-slova-b",
+  "3-cestina-vyjmenovana-slova-b-test",
+  "3-cestina-vyjmenovana-slova-l",
+  "3-cestina-vyjmenovana-slova-l-test",
+  "3-cestina-rymy",
   "3-cestina-opakovani",
   "3-cestina-ctvrtletni-pisemka",
   "3-matematika-zavorky",
@@ -14,7 +18,7 @@ const ITEMS = [
   "3-matematika-ctvrtletni-pisemka"
 ];
 
-const RUN_THROUGH = ["3-cestina-ctvrtletni-pisemka", "3-matematika-ctvrtletni-pisemka", "3-matematika-zavorky"];
+const RUN_THROUGH = ["3-cestina-ctvrtletni-pisemka", "3-cestina-vyjmenovana-slova-b-test", "3-cestina-vyjmenovana-slova-l-test", "3-matematika-ctvrtletni-pisemka", "3-matematika-zavorky"];
 
 test("every new grade 3 item builds a run", async ({ page }) => {
   const problems = [];
