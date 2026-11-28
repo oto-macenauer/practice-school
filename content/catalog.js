@@ -342,6 +342,46 @@ School.CATALOG = [
     "file": "content/3/cestina/vyjmenovana-slova-b.js"
   },
   {
+    "id": "3-cestina-vyjmenovana-slova-b-test",
+    "grade": 3,
+    "subject": "cestina",
+    "kind": "test",
+    "title": "Vyjmenovaná slova po B – test",
+    "description": "Řada po B, doplňování i/y ve slovech a větách, být × bít, slova příbuzná",
+    "icon": "📝",
+    "file": "content/3/cestina/vyjmenovana-slova-b-test.js"
+  },
+  {
+    "id": "3-cestina-vyjmenovana-slova-l",
+    "grade": 3,
+    "subject": "cestina",
+    "kind": "practice",
+    "title": "Vyjmenovaná slova po L",
+    "description": "Řada po L, doplňování i/y ve slovech a větách, zákeřné dvojice (mlýn × mlít, blýská se × blízká, lyska × líska), slova příbuzná, počítání slov ve větě",
+    "icon": "🎿",
+    "file": "content/3/cestina/vyjmenovana-slova-l.js"
+  },
+  {
+    "id": "3-cestina-vyjmenovana-slova-l-test",
+    "grade": 3,
+    "subject": "cestina",
+    "kind": "test",
+    "title": "Vyjmenovaná slova po L – test",
+    "description": "Řada po L, doplňování i/y ve slovech a větách, zákeřné dvojice, slova příbuzná",
+    "icon": "📝",
+    "file": "content/3/cestina/vyjmenovana-slova-l-test.js"
+  },
+  {
+    "id": "3-cestina-rymy",
+    "grade": 3,
+    "subject": "cestina",
+    "kind": "practice",
+    "title": "Rýmy a básně",
+    "description": "Co se rýmuje, doplň rým do básničky, verš a sloka",
+    "icon": "🎵",
+    "file": "content/3/cestina/rymy.js"
+  },
+  {
     "id": "3-cestina-opakovani",
     "grade": 3,
     "subject": "cestina",
