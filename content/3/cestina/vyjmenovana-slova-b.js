@@ -66,7 +66,7 @@ School.register({
         { prompt: "Do pokoje jsme koupili nový náb___tek.", options: ["y", "i"], answer: "y", explanation: "Nábytek – vyjmenované slovo." },
         { prompt: "Pastevec hnal ob___čejně dob___tek na pastvu.", options: ["y, y", "i, y", "y, i", "i, i"], answer: "y, y", explanation: "Obyčejně (obyčej) a dobytek – obě vyjmenovaná." },
         { prompt: "Ten kluk je b___strý, hned to pochopil.", options: ["y", "i"], answer: "y", explanation: "Bystrý – vyjmenované slovo." },
-        { prompt: "Vojáci b___li statečně v b___tvě.", options: ["i, i", "y, y", "y, i", "i, y"], answer: "i, i", explanation: "Bili v bitvě – bojovali, tloukli. Od slova bít." },
+        { prompt: "Vojáci se b___li statečně v b___tvě.", options: ["i, i", "y, y", "y, i", "i, y"], answer: "i, i", explanation: "Bili se v bitvě – bojovali, tloukli. Od slova bít." },
         { prompt: "Ptáček si postavil příb___tek v dutině stromu.", options: ["y", "i"], answer: "y", explanation: "Příbytek – vyjmenované slovo." }
       ]
     },

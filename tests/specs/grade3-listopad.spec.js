@@ -7,6 +7,7 @@ const ITEMS = [
   "3-cestina-byt-bit",
   "3-cestina-vyjmenovana-slova-b",
   "3-cestina-vyjmenovana-slova-b-test",
+  "3-cestina-vyjmenovana-slova-b-doplnovani",
   "3-cestina-vyjmenovana-slova-l",
   "3-cestina-vyjmenovana-slova-l-test",
   "3-cestina-rymy",
@@ -18,7 +19,7 @@ const ITEMS = [
   "3-matematika-ctvrtletni-pisemka"
 ];
 
-const RUN_THROUGH = ["3-cestina-ctvrtletni-pisemka", "3-cestina-vyjmenovana-slova-b-test", "3-cestina-vyjmenovana-slova-l-test", "3-matematika-ctvrtletni-pisemka", "3-matematika-zavorky"];
+const RUN_THROUGH = ["3-cestina-ctvrtletni-pisemka", "3-cestina-vyjmenovana-slova-b-test", "3-cestina-vyjmenovana-slova-b-doplnovani", "3-cestina-vyjmenovana-slova-l-test", "3-matematika-ctvrtletni-pisemka", "3-matematika-zavorky"];
 
 test("every new grade 3 item builds a run", async ({ page }) => {
   const problems = [];
