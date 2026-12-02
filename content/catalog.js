@@ -352,6 +352,16 @@ School.CATALOG = [
     "file": "content/3/cestina/vyjmenovana-slova-b-test.js"
   },
   {
+    "id": "3-cestina-vyjmenovana-slova-b-doplnovani",
+    "grade": 3,
+    "subject": "cestina",
+    "kind": "test",
+    "title": "Vyjmenovaná slova po B – doplňování",
+    "description": "Doplňování i/y po B ve spojeních a větách podle učebnice, dvě mezery, být × bít",
+    "icon": "✏️",
+    "file": "content/3/cestina/vyjmenovana-slova-b-doplnovani.js"
+  },
+  {
     "id": "3-cestina-vyjmenovana-slova-l",
     "grade": 3,
     "subject": "cestina",

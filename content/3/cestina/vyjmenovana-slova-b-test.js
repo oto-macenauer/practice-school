@@ -29,7 +29,7 @@ School.register({
       instructions: "Vyber správné písmeno.",
       pick: 8,
       items: [
-        { prompt: "b___dlo", options: ["y", "i"], answer: "y", explanation: "Bydlo = bydlení. Příbuzné k bydlit." },
+        { prompt: "pes má teplé b___dlo v boudě", options: ["y", "i"], answer: "y", explanation: "Bydlo = bydlení. Příbuzné k bydlit." },
         { prompt: "b___dlo na šplhání", options: ["i", "y"], answer: "i", explanation: "Bidlo je dlouhá tyč." },
         { prompt: "b___lá barva", options: ["í", "ý"], answer: "í", explanation: "Bílá je barva, není vyjmenované." },
         { prompt: "b___ložravec", options: ["ý", "í"], answer: "ý", explanation: "Býložravec jí býlí. Příbuzné k bylina." },
