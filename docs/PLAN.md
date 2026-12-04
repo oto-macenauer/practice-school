@@ -71,8 +71,11 @@ tests/                  Playwright (config + specs)
 { id: "4-vlastiveda-habsburkove",   // "<grade>-<subject>-<slug>", unique, stable (progress keys use it)
   grade: 4, subject: "vlastiveda", kind: "test",
   title: "Habsburkové", description: "…", icon: "🏰",
-  file: "content/4/vlastiveda/habsburkove.js" }
+  file: "content/4/vlastiveda/habsburkove.js",
+  tags: ["pet"] }                  // optional; ids from School.TAGS (content/subjects.js)
 ```
+
+Tags group items inside a subject (e.g. `pet` = B1 Preliminary prep in Angličtina). When a subject has tagged items, its page shows filter chips: Vše / each tag / Ostatní (untagged). The chosen filter is remembered per profile and subject (`settings.filters`).
 
 ### Content file
 
@@ -154,6 +157,7 @@ Future `ApiStore` implements the same calls against `/api/profiles`, `/api/progr
 | `#/` | home for active profile's grade: subjects with item counts, "continue" and mistakes shortcuts |
 | `#/g/<grade>` | home for another grade |
 | `#/g/<grade>/<subject>` | list of lessons / practice / tests |
+| `#/g/<grade>/<subject>/<filter>` | same list filtered: a tag id, `vse` (all) or `ostatni` (untagged) |
 | `#/run/<id>` / `#/run/<id>/mistakes` | runner (section picker for `practice` → items one by one → results) |
 | `#/lesson/<id>` | lesson material, then its practice via runner |
 | `#/print/<id>` | printable worksheet |

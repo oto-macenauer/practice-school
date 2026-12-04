@@ -52,6 +52,42 @@ test("Listening 3 plays one talk with its six notes in order", async ({ page }) 
   expect([...types]).toEqual(["write"]);
 });
 
+test("subject page filters items by tag and remembers the filter", async ({ page }) => {
+  await createProfile(page, "Pátá", 5);
+  await page.goto("/#/g/5/anglictina");
+  const cards = page.locator(".item-card");
+  const all = await cards.count();
+  await expect(page.locator(".item-card[data-id='5-anglictina-unit3-test']")).toBeVisible();
+
+  await page.click(".tag-filter .chip:has-text('PET')");
+  await expect(page.locator(".tag-filter .chip.active")).toContainText("PET");
+  await expect(page.locator(".item-card[data-id='5-anglictina-unit3-test']")).toHaveCount(0);
+  await expect(page.locator(".item-card[data-id='5-anglictina-pet-mini-test-1']")).toBeVisible();
+  const pet = await cards.count();
+  await expect(page.locator(".item-card .tag", { hasText: "PET" })).toHaveCount(pet);
+
+  // Back from a run keeps the PET filter.
+  await page.goto("/#/");
+  await page.goto("/#/g/5/anglictina");
+  await expect(page.locator(".tag-filter .chip.active")).toContainText("PET");
+  await expect(cards).toHaveCount(pet);
+
+  await page.click(".tag-filter .chip:has-text('Ostatní')");
+  await expect(page.locator(".item-card[data-id='5-anglictina-pet-mini-test-1']")).toHaveCount(0);
+  const other = await cards.count();
+  expect(pet + other).toBe(all);
+
+  await page.click(".tag-filter .chip:has-text('Vše')");
+  await expect(cards).toHaveCount(all);
+});
+
+test("subjects without tagged items show no filter", async ({ page }) => {
+  await createProfile(page, "Pátá", 5);
+  await page.goto("/#/g/5/cestina");
+  await expect(page.locator(".item-card").first()).toBeVisible();
+  await expect(page.locator(".tag-filter")).toHaveCount(0);
+});
+
 test("an ordered section keeps its items in text order", async ({ page }) => {
   await page.goto("/");
   const prompts = await page.evaluate(() => {

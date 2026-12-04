@@ -176,6 +176,7 @@ function main() {
   load("content/subjects.js", School);
   load("content/catalog.js", School);
   const subjects = new Set((School.SUBJECTS || []).map((s) => s.id));
+  const tags = new Set(Object.keys(School.TAGS || {}));
   if (!subjects.size) err("subjects.js", "School.SUBJECTS empty");
   const catalog = School.CATALOG || [];
 
@@ -191,6 +192,10 @@ function main() {
     if (!subjects.has(c.subject)) err(where, `unknown subject ${c.subject}`);
     if (!KINDS.includes(c.kind)) err(where, `unknown kind ${c.kind}`);
     if (!c.title) err(where, "missing title");
+    if (c.tags !== undefined) {
+      if (!Array.isArray(c.tags)) err(where, "tags must be an array");
+      else c.tags.filter((t) => !tags.has(t)).forEach((t) => err(where, `unknown tag ${JSON.stringify(t)} (add it to School.TAGS in content/subjects.js)`));
+    }
 
     const m = /^(\d+)-([a-z]+)-([a-z0-9-]+)$/.exec(c.id || "");
     if (!m) err(where, "id must be <grade>-<subject>-<slug>");

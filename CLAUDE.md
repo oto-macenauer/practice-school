@@ -32,7 +32,7 @@ Profiles are local (name, grade, avatar). Grade ≤ 3 → `body.young` (bigger U
 ## Adding content
 
 1. Create `content/<grade>/<subject>/<slug>.js` calling `School.register({ id, sections: [...] })`.
-2. Add catalog entry in `content/catalog.js`: `id` = `<grade>-<subject>-<slug>`, `grade`, `subject`, `kind` (`lesson` | `practice` | `test`), `title`, `description`, `icon`, `file`.
+2. Add catalog entry in `content/catalog.js`: `id` = `<grade>-<subject>-<slug>`, `grade`, `subject`, `kind` (`lesson` | `practice` | `test`), `title`, `description`, `icon`, `file`, optional `tags` (ids from `School.TAGS` in `content/subjects.js`, e.g. `pet` = B1 Preliminary prep; the subject page filters by them).
 3. Images go to `content/<grade>/<subject>/img/`.
 4. `node tools/validate.js`.
 
