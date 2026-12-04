@@ -172,19 +172,69 @@ School.views = (() => {
 
   // ---------------------------------------------------------------- subject
 
-  async function subject(profile, grade, subjectId) {
+  const FILTER_ALL = "vse";
+  const FILTER_UNTAGGED = "ostatni";
+
+  function matchesFilter(item, filter) {
+    const tags = item.tags || [];
+    if (filter === FILTER_ALL) return true;
+    if (filter === FILTER_UNTAGGED) return !tags.length;
+    return tags.indexOf(filter) !== -1;
+  }
+
+  /**
+   * The filter in the URL wins and is remembered per subject, so coming back
+   * from a run (whose back link has no filter) shows the same list again.
+   */
+  async function resolveFilter(profile, key, requested, tags) {
+    const settings = await Store.getSettings(profile.id);
+    const filters = settings.filters || {};
+    if (requested) {
+      filters[key] = requested;
+      await Store.saveSettings(profile.id, Object.assign(settings, { filters }));
+    }
+    const filter = requested || filters[key] || FILTER_ALL;
+    const known = filter === FILTER_ALL || filter === FILTER_UNTAGGED || tags.indexOf(filter) !== -1;
+    return known ? filter : FILTER_ALL;
+  }
+
+  function tagFilterHtml(base, tags, active) {
+    const chip = (value, label) =>
+      `<a class="chip${value === active ? " active" : ""}" href="${base}/${encodeURIComponent(value)}">${label}</a>`;
+    return chip(FILTER_ALL, "Vše") +
+      tags.map((t) => chip(t, `${esc(catalog.tag(t).icon)} ${esc(catalog.tag(t).name)}`)).join("") +
+      chip(FILTER_UNTAGGED, "Ostatní");
+  }
+
+  function tagPills(item) {
+    return (item.tags || []).map((t) => `<span class="tag">${esc(catalog.tag(t).icon)} ${esc(catalog.tag(t).name)}</span>`).join(" ");
+  }
+
+  async function subject(profile, grade, subjectId, requestedFilter) {
     const s = catalog.subject(subjectId);
     setTitle(s.name);
-    const items = catalog.forSubject(grade, subjectId);
+    const allItems = catalog.forSubject(grade, subjectId);
     const progress = await Store.getProgress(profile.id);
     const root = view();
     root.innerHTML =
       `<a class="back" href="${grade === profile.grade ? "#/" : "#/g/" + grade}">← ${catalog.gradeLabel(grade)}</a>` +
       `<h1 class="page-title" style="--accent:${esc(s.color)}"><span>${esc(s.icon)}</span> ${esc(s.name)}</h1>`;
 
-    if (!items.length) {
+    if (!allItems.length) {
       root.innerHTML += empty("Tady zatím nic není.");
       return;
+    }
+
+    const tags = [...new Set([].concat(...allItems.map((c) => c.tags || [])))];
+    let items = allItems;
+    if (tags.length) {
+      const filter = await resolveFilter(profile, `${grade}/${subjectId}`, requestedFilter, tags);
+      items = allItems.filter((c) => matchesFilter(c, filter));
+      root.appendChild(el("nav", "tag-filter", tagFilterHtml(`#/g/${grade}/${encodeURIComponent(subjectId)}`, tags, filter)));
+      if (!items.length) {
+        root.appendChild(el("div", "", empty("V tomhle výběru nic není.")));
+        return;
+      }
     }
 
     let lastKind = null;
@@ -211,6 +261,7 @@ School.views = (() => {
         `<div class="item-icon">${esc(c.icon)}</div>` +
         '<div class="item-main">' +
         `<h3>${esc(c.title)}</h3>` +
+        (c.tags && c.tags.length ? `<div class="item-tags">${tagPills(c)}</div>` : "") +
         (c.description ? `<p class="muted">${esc(c.description)}</p>` : "") +
         `<div class="item-stats">${stats}</div>` +
         '<div class="item-actions">' +

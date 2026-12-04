@@ -32,11 +32,11 @@ Profiles are local (name, grade, avatar). Grade ≤ 3 → `body.young` (bigger U
 ## Adding content
 
 1. Create `content/<grade>/<subject>/<slug>.js` calling `School.register({ id, sections: [...] })`.
-2. Add catalog entry in `content/catalog.js`: `id` = `<grade>-<subject>-<slug>`, `grade`, `subject`, `kind` (`lesson` | `practice` | `test`), `title`, `description`, `icon`, `file`.
+2. Add catalog entry in `content/catalog.js`: `id` = `<grade>-<subject>-<slug>`, `grade`, `subject`, `kind` (`lesson` | `practice` | `test`), `title`, `description`, `icon`, `file`, optional `tags` (ids from `School.TAGS` in `content/subjects.js`, e.g. `pet` = B1 Preliminary prep; the subject page filters by them).
 3. Images go to `content/<grade>/<subject>/img/`.
 4. `node tools/validate.js`.
 
-Section types (full schema in `docs/PLAN.md` §4): `choice` `{prompt, options, answer, explanation?, say?, grid?}` (answer is the option string, `___` = gap, `grid` = emoji/number table with `"?"` cell for logic puzzles, `staff` = notová osnova drawn by `js/notation.js`), `match` `{prompt, answer}`, `write` `{prompt, answer, accept?}`, `spell` `{word, hint?}`, `order` `{words, answer}`, `gap-text` (section-level `text`/`wordBank`/`blanks`). Section options: `pick` (number or `"auto"`), `group` + item-level `groups`, `passage` / `passages`, `drill` (choice with `___` prompts; when every section is `drill`, print makes full A4 pages of examples in columns — generated math, e.g. `content/3/matematika/`).
+Section types (full schema in `docs/PLAN.md` §4): `choice` `{prompt, options, answer, explanation?, say?, grid?}` (answer is the option string, `___` = gap, `grid` = emoji/number table with `"?"` cell for logic puzzles, `staff` = notová osnova drawn by `js/notation.js`), `match` `{prompt, answer}`, `write` `{prompt, answer, accept?}`, `spell` `{word, hint?}`, `order` `{words, answer}`, `gap-text` (section-level `text`/`wordBank`/`blanks`), `essay` `{prompt, text?, notes?, model, words?}` + section `checklist` (self-assessed writing, one point per ticked criterion; not in tests). Section options: `pick` (number or `"auto"`), `group` + item-level `groups`, `passage` / `passages`, `drill` (choice with `___` prompts; when every section is `drill`, print makes full A4 pages of examples in columns — generated math, e.g. `content/3/matematika/`).
 
 **Content ids and section ids are progress keys** — renaming them loses kids' results and mistakes.
 

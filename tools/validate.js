@@ -11,7 +11,7 @@ const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const KINDS = ["lesson", "practice", "test"];
-const TYPES = ["choice", "match", "write", "spell", "order", "gap-text"];
+const TYPES = ["choice", "match", "write", "spell", "order", "gap-text", "essay"];
 const LESSON_BLOCKS = ["text", "image", "table"];
 
 let notation = null;   // School.notation, loaded from js/notation.js below
@@ -79,13 +79,21 @@ function checkChoice(where, it) {
   if (!it.options.includes(it.answer)) err(where, `choice: answer ${JSON.stringify(it.answer)} not in options`);
 }
 
-function checkSection(where, s, grade, keys) {
+function checkSection(where, s, grade, kind, keys) {
   if (!s.id) err(where, "section: missing id");
   if (!s.title) err(where, "section: missing title");
   if (!TYPES.includes(s.type)) return err(where, `unknown section type ${JSON.stringify(s.type)}`);
   imageExists(where, s.image);
 
-  if (grade <= 3 && (s.type === "write" || s.type === "spell")) warn(where, `${s.type} in grade ${grade} (young UI has no typing)`);
+  if (grade <= 3 && (s.type === "write" || s.type === "spell" || s.type === "essay")) warn(where, `${s.type} in grade ${grade} (young UI has no typing)`);
+
+  if (s.type === "essay") {
+    // Self-assessed, so it has no place in a graded test.
+    if (kind === "test") err(where, "essay: not allowed in a test (it is self-assessed)");
+    if (!Array.isArray(s.checklist) || !s.checklist.length || !s.checklist.every((c) => typeof c === "string" && c)) {
+      err(where, "essay: needs a checklist[] of self-check criteria (one point each)");
+    }
+  }
 
   if (s.type === "gap-text") {
     if (typeof s.text !== "string") return err(where, "gap-text: missing text");
@@ -137,6 +145,11 @@ function checkSection(where, s, grade, keys) {
       case "match":
         if (!it.prompt || typeof it.answer !== "string") err(w, "match: needs prompt and answer");
         break;
+      case "essay":
+        if (!it.prompt || typeof it.model !== "string" || !it.model) err(w, "essay: needs prompt and model");
+        if (it.notes !== undefined && !Array.isArray(it.notes)) err(w, "essay: notes must be array");
+        if (it.words !== undefined && !(Number.isInteger(it.words) && it.words > 0)) err(w, "essay: words must be a positive integer");
+        break;
       case "write":
         if (!it.prompt || typeof it.answer !== "string") err(w, "write: needs prompt and answer");
         if (it.accept !== undefined && !Array.isArray(it.accept)) err(w, "write: accept must be array");
@@ -176,6 +189,7 @@ function main() {
   load("content/subjects.js", School);
   load("content/catalog.js", School);
   const subjects = new Set((School.SUBJECTS || []).map((s) => s.id));
+  const tags = new Set(Object.keys(School.TAGS || {}));
   if (!subjects.size) err("subjects.js", "School.SUBJECTS empty");
   const catalog = School.CATALOG || [];
 
@@ -191,6 +205,10 @@ function main() {
     if (!subjects.has(c.subject)) err(where, `unknown subject ${c.subject}`);
     if (!KINDS.includes(c.kind)) err(where, `unknown kind ${c.kind}`);
     if (!c.title) err(where, "missing title");
+    if (c.tags !== undefined) {
+      if (!Array.isArray(c.tags)) err(where, "tags must be an array");
+      else c.tags.filter((t) => !tags.has(t)).forEach((t) => err(where, `unknown tag ${JSON.stringify(t)} (add it to School.TAGS in content/subjects.js)`));
+    }
 
     const m = /^(\d+)-([a-z]+)-([a-z0-9-]+)$/.exec(c.id || "");
     if (!m) err(where, "id must be <grade>-<subject>-<slug>");
@@ -233,7 +251,7 @@ function main() {
       const w = `${where} § ${s.id || i + 1}`;
       if (sectionIds.has(s.id)) err(w, "duplicate section id");
       sectionIds.add(s.id);
-      checkSection(w, s, c.grade, keys);
+      checkSection(w, s, c.grade, c.kind, keys);
     });
 
     if (item.groups) {

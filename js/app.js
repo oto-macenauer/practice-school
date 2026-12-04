@@ -6,7 +6,7 @@
 
   async function route() {
     const parts = (location.hash || "#/").replace(/^#\/?/, "").split("/").map(decodeURIComponent);
-    const [page, a, b] = parts;
+    const [page, a, b, c] = parts;
 
     if (page === "profiles") {
       V.applyProfile(await V.activeProfile());
@@ -25,7 +25,7 @@
 
     switch (page) {
       case "g":
-        if (a && b) return V.subject(profile, parseInt(a, 10), b);
+        if (a && b) return V.subject(profile, parseInt(a, 10), b, c);
         if (a) return V.home(profile, parseInt(a, 10));
         break;
       case "run":

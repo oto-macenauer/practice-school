@@ -71,8 +71,11 @@ tests/                  Playwright (config + specs)
 { id: "4-vlastiveda-habsburkove",   // "<grade>-<subject>-<slug>", unique, stable (progress keys use it)
   grade: 4, subject: "vlastiveda", kind: "test",
   title: "Habsburkové", description: "…", icon: "🏰",
-  file: "content/4/vlastiveda/habsburkove.js" }
+  file: "content/4/vlastiveda/habsburkove.js",
+  tags: ["pet"] }                  // optional; ids from School.TAGS (content/subjects.js)
 ```
+
+Tags group items inside a subject (e.g. `pet` = B1 Preliminary prep in Angličtina). When a subject has tagged items, its page shows filter chips: Vše / each tag / Ostatní (untagged). The chosen filter is remembered per profile and subject (`settings.filters`).
 
 ### Content file
 
@@ -113,6 +116,7 @@ prompts are mistake keys.
 | `spell` | `{ word, hint? }` | Word is spoken, kid types it. Not allowed for grades 1–3. |
 | `order` | `{ words[], answer }` | Tap words to build sentence. |
 | `gap-text` | section-level `{ text, wordBank[], blanks[] }` | `{1}`, `{2}` placeholders; one card, one point per blank. |
+| `essay` | `{ prompt, text?, notes?[], model, words? }` + section-level `checklist[]` | Free writing (PET Writing). Textarea with word count (`words`, default 100); after submitting, the `model` answer shows and the kid ticks the `checklist` – one point per tick. Self-assessed, so not allowed in `test` items. Print: writing lines, model in the key. |
 
 Old-type mapping: history MC → `choice`; czech `fill-choice` → `choice` (`before___after`); czech `syllable-split`/`match-pair`/`reading-comprehension` → `choice`; czech `word-order` → `order`; english `fill-choice`/`reading`/`listen-comprehension` → `choice`; english `match` → `match`; `fill-write` → `write`; `spell` → `spell`; `gap-fill` → `gap-text`.
 
@@ -154,6 +158,7 @@ Future `ApiStore` implements the same calls against `/api/profiles`, `/api/progr
 | `#/` | home for active profile's grade: subjects with item counts, "continue" and mistakes shortcuts |
 | `#/g/<grade>` | home for another grade |
 | `#/g/<grade>/<subject>` | list of lessons / practice / tests |
+| `#/g/<grade>/<subject>/<filter>` | same list filtered: a tag id, `vse` (all) or `ostatni` (untagged) |
 | `#/run/<id>` / `#/run/<id>/mistakes` | runner (section picker for `practice` → items one by one → results) |
 | `#/lesson/<id>` | lesson material, then its practice via runner |
 | `#/print/<id>` | printable worksheet |
