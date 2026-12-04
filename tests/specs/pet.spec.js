@@ -16,6 +16,28 @@ const ITEMS = [
   "5-anglictina-pet-mini-test-1"
 ];
 
+const GRAMMAR = [
+  "5-anglictina-pet-grammar-conditionals-0-1",
+  "5-anglictina-pet-grammar-conditionals-2",
+  "5-anglictina-pet-grammar-passive",
+  "5-anglictina-pet-grammar-ing-or-to",
+  "5-anglictina-pet-grammar-relative-clauses",
+  "5-anglictina-pet-grammar-must-have-to"
+];
+
+for (const id of GRAMMAR) {
+  test(`${id}: lesson opens and its practice runs to the results screen`, async ({ page }) => {
+    await createProfile(page, "Pátá", 5);
+    await page.goto(`/#/lesson/${id}`);
+    await expect(page.locator(".lesson .lesson-table").first()).toBeVisible();
+    await page.click("a:has-text('Procvičit')");
+    await page.click("#start-btn");
+    const types = await finishRun(page);
+    expect(types.has("choice")).toBe(true);
+    await expect(page.locator("#results")).toBeVisible();
+  });
+}
+
 test("every PET item builds a run", async ({ page }) => {
   const problems = [];
   page.on("pageerror", (e) => problems.push(String(e)));

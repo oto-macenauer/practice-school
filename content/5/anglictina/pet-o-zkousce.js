@@ -50,7 +50,8 @@ School.register({
         ["Pátek", "Listening 4 – rozhovor v rádiu"],
         ["Sobota", "Writing – e-mail, příběh nebo článek"],
         ["Neděle", "volno 🙂"],
-        ["Každých 1–2 týdny", "co ti nejde (tlačítko „Chyby“) nebo mini-test"]
+        ["Každých 1–2 týdny", "co ti nejde (tlačítko „Chyby“) nebo mini-test"],
+        ["Každý týden", "jedna lekce „PET – gramatika“ a její procvičení"]
       ]
     },
     {

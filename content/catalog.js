@@ -375,6 +375,72 @@ School.CATALOG = [
     "file": "content/5/anglictina/pet-writing.js"
   },
   {
+    "id": "5-anglictina-pet-grammar-conditionals-0-1",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: if + přítomný čas (0. a 1. kondicionál)",
+    "description": "If it rains, we will stay at home. When / as soon as / until, unless",
+    "icon": "🔀",
+    "file": "content/5/anglictina/pet-grammar-conditionals-0-1.js"
+  },
+  {
+    "id": "5-anglictina-pet-grammar-conditionals-2",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: kdybych… (2. kondicionál)",
+    "description": "If I had…, I would… / If I were you…",
+    "icon": "💭",
+    "file": "content/5/anglictina/pet-grammar-conditionals-2.js"
+  },
+  {
+    "id": "5-anglictina-pet-grammar-passive",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: trpný rod",
+    "description": "is made, was built, must be switched off, by…",
+    "icon": "🏰",
+    "file": "content/5/anglictina/pet-grammar-passive.js"
+  },
+  {
+    "id": "5-anglictina-pet-grammar-ing-or-to",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: -ing nebo to?",
+    "description": "enjoy swimming × want to swim, good at drawing, look forward to seeing",
+    "icon": "🔁",
+    "file": "content/5/anglictina/pet-grammar-ing-or-to.js"
+  },
+  {
+    "id": "5-anglictina-pet-grammar-relative-clauses",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: who, which, that, where, whose",
+    "description": "vztažné věty: the girl who…, the town where…, the boy whose…",
+    "icon": "🔗",
+    "file": "content/5/anglictina/pet-grammar-relative-clauses.js"
+  },
+  {
+    "id": "5-anglictina-pet-grammar-must-have-to",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: must, have to, mustn't, should",
+    "description": "musím × nesmím × nemusím, rady, had to",
+    "icon": "⚠️",
+    "file": "content/5/anglictina/pet-grammar-must-have-to.js"
+  },
+  {
     "id": "5-anglictina-pet-mini-test-1",
     "grade": 5,
     "subject": "anglictina",
