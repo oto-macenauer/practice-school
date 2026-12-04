@@ -116,6 +116,7 @@ prompts are mistake keys.
 | `spell` | `{ word, hint? }` | Word is spoken, kid types it. Not allowed for grades 1–3. |
 | `order` | `{ words[], answer }` | Tap words to build sentence. |
 | `gap-text` | section-level `{ text, wordBank[], blanks[] }` | `{1}`, `{2}` placeholders; one card, one point per blank. |
+| `essay` | `{ prompt, text?, notes?[], model, words? }` + section-level `checklist[]` | Free writing (PET Writing). Textarea with word count (`words`, default 100); after submitting, the `model` answer shows and the kid ticks the `checklist` – one point per tick. Self-assessed, so not allowed in `test` items. Print: writing lines, model in the key. |
 
 Old-type mapping: history MC → `choice`; czech `fill-choice` → `choice` (`before___after`); czech `syllable-split`/`match-pair`/`reading-comprehension` → `choice`; czech `word-order` → `order`; english `fill-choice`/`reading`/`listen-comprehension` → `choice`; english `match` → `match`; `fill-write` → `write`; `spell` → `spell`; `gap-fill` → `gap-text`.
 

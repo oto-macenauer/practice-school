@@ -84,6 +84,11 @@ async function answerCurrent(page) {
     const chips = card.locator(".word-bank .word-chip:not(.placed)");
     while (await chips.count()) await chips.first().click();
     await card.locator("button:has-text('Zkontrolovat')").click();
+  } else if (type === "essay") {
+    await card.locator(".essay-input").fill(Array(30).fill("word").join(" "));
+    await card.locator(".essay-submit").click();
+    await card.locator(".essay-check input").first().check();
+    await card.locator(".essay-rate").click();
   } else if (type === "gap-text") {
     const selects = card.locator(".gap-select");
     for (let i = 0; i < (await selects.count()); i++) await selects.nth(i).selectOption({ index: 1 });

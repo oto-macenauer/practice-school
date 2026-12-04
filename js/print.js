@@ -10,6 +10,7 @@ School.print = (() => {
 
   const DRILL_COLS = 3;
   const DRILL_ROWS = 17;
+  const ESSAY_LINES = 12;   // about 100 handwritten words
 
   function render(root, content, settings) {
     if (content.sections.length && content.sections.every((s) => s.drill)) return renderDrill(root, content);
@@ -186,6 +187,7 @@ School.print = (() => {
   function answerOf(c) {
     if (c.type === "spell") return c.item.word;
     if (c.type === "gap-text") return c.item.blanks.map((b, i) => (i + 1) + ") " + b).join(", ");
+    if (c.type === "essay") return "Vzor: " + c.item.model;
     return c.item.answer;
   }
 
@@ -207,6 +209,13 @@ School.print = (() => {
       div.innerHTML = n + `<em>Diktát:</em> ${esc(it.hint || "")} <span class="print-blank"></span>`;
     } else if (c.type === "order") {
       div.innerHTML = n + it.words.map(esc).join(" &nbsp;/&nbsp; ") + '<div class="print-line"></div>';
+    } else if (c.type === "essay") {
+      div.classList.add("print-essay");
+      const paras = (s) => esc(s).replace(/\n\s*\n/g, "<br><br>").replace(/\n/g, "<br>");
+      div.innerHTML = n + esc(it.prompt) +
+        (it.text ? `<div class="print-passage">${paras(it.text)}</div>` : "") +
+        (it.notes && it.notes.length ? "<div>Poznámky: " + it.notes.map(esc).join(" · ") + "</div>" : "") +
+        '<div class="print-line"></div>'.repeat(ESSAY_LINES);
     } else if (c.type === "gap-text") {
       div.innerHTML = n + '<div class="print-bank">' + it.wordBank.map(esc).join(" · ") + "</div>" +
         esc(it.text).replace(/\{(\d+)\}/g, '<sup>$1</sup><span class="print-blank"></span>').replace(/\n/g, "<br>");

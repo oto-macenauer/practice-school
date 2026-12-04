@@ -353,6 +353,28 @@ School.CATALOG = [
     "file": "content/5/anglictina/pet-listening-4-interview.js"
   },
   {
+    "id": "5-anglictina-pet-writing-navod",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – Writing: jak napsat e-mail, příběh a článek",
+    "description": "jak se psaní hodnotí, stavba textu, užitečné fráze a spojky",
+    "icon": "✍️",
+    "file": "content/5/anglictina/pet-writing-navod.js"
+  },
+  {
+    "id": "5-anglictina-pet-writing",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "practice",
+    "title": "PET – Writing: napiš e-mail, příběh nebo článek",
+    "description": "asi 100 slov, pak vzorová odpověď a kontrola podle 4 bodů zkoušky",
+    "icon": "✍️",
+    "file": "content/5/anglictina/pet-writing.js"
+  },
+  {
     "id": "5-anglictina-pet-mini-test-1",
     "grade": 5,
     "subject": "anglictina",
