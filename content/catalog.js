@@ -232,6 +232,76 @@ School.CATALOG = [
     "file": "content/5/anglictina/review1-3-test.js"
   },
   {
+    "id": "5-anglictina-pet-o-zkousce",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "lesson",
+    "title": "PET – jak vypadá zkouška B1 Preliminary",
+    "description": "části zkoušky, kolik bodů je potřeba, denní plán procvičování a triky",
+    "icon": "🎯",
+    "file": "content/5/anglictina/pet-o-zkousce.js"
+  },
+  {
+    "id": "5-anglictina-pet-reading-1-signs",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "practice",
+    "title": "PET – Reading 1: cedulky a zprávy",
+    "description": "co říká cedule, vzkaz nebo SMS? Vyber větu se stejným významem",
+    "icon": "🪧",
+    "file": "content/5/anglictina/pet-reading-1-signs.js"
+  },
+  {
+    "id": "5-anglictina-pet-reading-5-cloze",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "practice",
+    "title": "PET – Reading 5: vyber slovo",
+    "description": "make / do / take, lend / borrow, win / beat / earn, slovesa s předložkami; věty a text se 6 mezerami",
+    "icon": "🧩",
+    "file": "content/5/anglictina/pet-reading-5-cloze.js"
+  },
+  {
+    "id": "5-anglictina-pet-reading-6-open-cloze",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "practice",
+    "title": "PET – Reading 6: doplň jedno slovo",
+    "description": "since / for / ago, than, most, who / which / where, if, enough, used to…; věty a e-mail se 6 mezerami",
+    "icon": "✏️",
+    "file": "content/5/anglictina/pet-reading-6-open-cloze.js"
+  },
+  {
+    "id": "5-anglictina-pet-listening-1-pictures",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "practice",
+    "title": "PET – Listening 1: vyber obrázek",
+    "description": "krátké rozhovory, zazní všechny tři možnosti – co nakonec platí?",
+    "icon": "🎧",
+    "file": "content/5/anglictina/pet-listening-1-pictures.js"
+  },
+  {
+    "id": "5-anglictina-pet-listening-2-dialogues",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "practice",
+    "title": "PET – Listening 2: rozhovory kamarádů",
+    "description": "na čem se shodnou, jak se cítí, co radí – pocity nikdo neřekne přímo",
+    "icon": "💬",
+    "file": "content/5/anglictina/pet-listening-2-dialogues.js"
+  },
+  {
+    "id": "5-anglictina-pet-mini-test-1",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "test",
+    "title": "PET – mini-test 1",
+    "description": "asi 15 minut: Reading 1, 5, 6 a Listening 1, 2. Na zkoušku je potřeba aspoň 72 %",
+    "icon": "🎯",
+    "file": "content/5/anglictina/pet-mini-test-1.js"
+  },
+  {
     "id": "3-hudebni-noty-v-houslovem-klici",
     "grade": 3,
     "subject": "hudebni",
