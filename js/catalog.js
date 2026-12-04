@@ -29,6 +29,10 @@ School.catalog = (() => {
     return (School.SUBJECTS || []).find((s) => s.id === id) || { id, name: id, icon: "📘", color: "#64748b", speechLang: "cs-CZ" };
   }
 
+  function tag(id) {
+    return (School.TAGS || {})[id] || { name: id, icon: "🏷️" };
+  }
+
   function grades() {
     const set = {};
     all().forEach((c) => { set[c.grade] = true; });
@@ -80,5 +84,5 @@ School.catalog = (() => {
     return g + ". třída";
   }
 
-  return { all, get, subject, grades, forGrade, forSubject, load, KIND_LABELS, gradeLabel };
+  return { all, get, subject, tag, grades, forGrade, forSubject, load, KIND_LABELS, gradeLabel };
 })();

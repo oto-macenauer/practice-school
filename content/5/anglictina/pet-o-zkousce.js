@@ -43,11 +43,11 @@ School.register({
       type: "table",
       head: ["Den", "Co procvičit"],
       rows: [
-        ["Pondělí", "Reading 1 – cedulky a zprávy"],
-        ["Úterý", "Listening 1 – obrázky"],
-        ["Středa", "Reading 5 – vyber slovo"],
-        ["Čtvrtek", "Listening 2 – rozhovory"],
-        ["Pátek", "Reading 6 – doplň jedno slovo"],
+        ["Pondělí", "Reading 1 – cedulky a zprávy + Reading 5 – vyber slovo"],
+        ["Úterý", "Listening 1 – obrázky + Listening 2 – rozhovory"],
+        ["Středa", "Reading 2, 3 nebo 4 – jeden delší text"],
+        ["Čtvrtek", "Reading 6 – doplň jedno slovo + Listening 3 – poznámky"],
+        ["Pátek", "Listening 4 – rozhovor v rádiu"],
         ["Sobota", "co ti nejde (tlačítko „Chyby“) nebo mini-test"],
         ["Neděle", "volno 🙂"]
       ]

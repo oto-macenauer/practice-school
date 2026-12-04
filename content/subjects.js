@@ -50,3 +50,9 @@ School.SUBJECTS = [
     "speechLang": "cs-CZ"
   }
 ];
+
+// Tags group items inside a subject; the subject page can filter by them.
+// A catalog entry lists its tags as `tags: ["pet"]`.
+School.TAGS = {
+  "pet": { "name": "PET", "icon": "🎯", "description": "příprava na zkoušku Cambridge B1 Preliminary" }
+};
