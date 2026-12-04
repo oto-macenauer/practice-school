@@ -4,10 +4,15 @@ const { createProfile, startItem, finishRun } = require("../helpers");
 // PET (B1 Preliminary) daily practice for grade 5, inside Angličtina.
 const ITEMS = [
   "5-anglictina-pet-reading-1-signs",
+  "5-anglictina-pet-reading-2-matching",
+  "5-anglictina-pet-reading-3-long-text",
+  "5-anglictina-pet-reading-4-gapped-text",
   "5-anglictina-pet-reading-5-cloze",
   "5-anglictina-pet-reading-6-open-cloze",
   "5-anglictina-pet-listening-1-pictures",
   "5-anglictina-pet-listening-2-dialogues",
+  "5-anglictina-pet-listening-3-notes",
+  "5-anglictina-pet-listening-4-interview",
   "5-anglictina-pet-mini-test-1"
 ];
 
@@ -36,6 +41,15 @@ test("PET mini-test runs to the results screen with a school grade", async ({ pa
   const types = await finishRun(page);
   expect([...types].sort()).toEqual(["choice", "write"]);
   await expect(page.locator(".results-grade")).toBeVisible();
+});
+
+test("Listening 3 plays one talk with its six notes in order", async ({ page }) => {
+  await createProfile(page, "Pátá", 5);
+  await startItem(page, "5-anglictina-pet-listening-3-notes");
+  await expect(page.locator(".progress-text")).toContainText("Otázka 1 z 6");
+  await expect(page.locator(".prompt")).toContainText(/The camp lasts|On Friday, the bus leaves/);
+  const types = await finishRun(page);
+  expect([...types]).toEqual(["write"]);
 });
 
 test("an ordered section keeps its items in text order", async ({ page }) => {

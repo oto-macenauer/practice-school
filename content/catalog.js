@@ -252,6 +252,36 @@ School.CATALOG = [
     "file": "content/5/anglictina/pet-reading-1-signs.js"
   },
   {
+    "id": "5-anglictina-pet-reading-2-matching",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "practice",
+    "title": "PET – Reading 2: kdo kam patří",
+    "description": "5 lidí a 8 textů (tábory, knihy, akce ve městě) – každý chce tři věci, sedí jen jeden text",
+    "icon": "🧑‍🤝‍🧑",
+    "file": "content/5/anglictina/pet-reading-2-matching.js"
+  },
+  {
+    "id": "5-anglictina-pet-reading-3-long-text",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "practice",
+    "title": "PET – Reading 3: delší článek",
+    "description": "článek od teenagera, 5 otázek na názory a pocity, poslední o celém textu",
+    "icon": "📖",
+    "file": "content/5/anglictina/pet-reading-3-long-text.js"
+  },
+  {
+    "id": "5-anglictina-pet-reading-4-gapped-text",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "practice",
+    "title": "PET – Reading 4: chybějící věty",
+    "description": "do textu chybí 5 vět z 8 – hledej it / they / that, but / so a stejné téma",
+    "icon": "🧷",
+    "file": "content/5/anglictina/pet-reading-4-gapped-text.js"
+  },
+  {
     "id": "5-anglictina-pet-reading-5-cloze",
     "grade": 5,
     "subject": "anglictina",
@@ -290,6 +320,26 @@ School.CATALOG = [
     "description": "na čem se shodnou, jak se cítí, co radí – pocity nikdo neřekne přímo",
     "icon": "💬",
     "file": "content/5/anglictina/pet-listening-2-dialogues.js"
+  },
+  {
+    "id": "5-anglictina-pet-listening-3-notes",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "practice",
+    "title": "PET – Listening 3: doplň poznámky",
+    "description": "přednáška nebo oznámení, doplň jedno-dvě slova, číslo nebo čas",
+    "icon": "📝",
+    "file": "content/5/anglictina/pet-listening-3-notes.js"
+  },
+  {
+    "id": "5-anglictina-pet-listening-4-interview",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "practice",
+    "title": "PET – Listening 4: rozhovor v rádiu",
+    "description": "rozhovor s mladou lezkyní nebo včelařem, 6 otázek, 3 možnosti",
+    "icon": "🎙️",
+    "file": "content/5/anglictina/pet-listening-4-interview.js"
   },
   {
     "id": "5-anglictina-pet-mini-test-1",
