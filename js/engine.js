@@ -138,7 +138,9 @@ School.engine = (() => {
         if (mistakesMode) {
           items = items.filter((it) => mistakeSet[itemKey(section, it)]);
         } else {
-          items = shuffle(items).slice(0, resolvePick(section, opts.length || 5));
+          // Cloze gaps and reading questions follow the text, so they keep their order.
+          const pool = section.ordered ? items : shuffle(items);
+          items = pool.slice(0, resolvePick(section, opts.length || 5));
         }
         items.forEach((it) => cards.push(prepareCard(section, it, chunk.passage, section.items || chunk.items)));
       });

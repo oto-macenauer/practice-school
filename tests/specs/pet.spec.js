@@ -1,0 +1,50 @@
+const { test, expect } = require("@playwright/test");
+const { createProfile, startItem, finishRun } = require("../helpers");
+
+// PET (B1 Preliminary) daily practice for grade 5, inside Angličtina.
+const ITEMS = [
+  "5-anglictina-pet-reading-1-signs",
+  "5-anglictina-pet-reading-5-cloze",
+  "5-anglictina-pet-reading-6-open-cloze",
+  "5-anglictina-pet-listening-1-pictures",
+  "5-anglictina-pet-listening-2-dialogues",
+  "5-anglictina-pet-mini-test-1"
+];
+
+test("every PET item builds a run", async ({ page }) => {
+  const problems = [];
+  page.on("pageerror", (e) => problems.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
+
+  await createProfile(page, "Pátá", 5);
+  for (const id of ITEMS) {
+    await startItem(page, id);
+    await expect(page.locator(".question-card")).toBeVisible();
+  }
+  expect(problems, problems.join("\n")).toHaveLength(0);
+});
+
+test("PET intro lesson opens", async ({ page }) => {
+  await createProfile(page, "Pátá", 5);
+  await page.goto("/#/lesson/5-anglictina-pet-o-zkousce");
+  await expect(page.locator("main")).toContainText("B1 Preliminary");
+});
+
+test("PET mini-test runs to the results screen with a school grade", async ({ page }) => {
+  await createProfile(page, "Pátá", 5);
+  await startItem(page, "5-anglictina-pet-mini-test-1");
+  const types = await finishRun(page);
+  expect([...types].sort()).toEqual(["choice", "write"]);
+  await expect(page.locator(".results-grade")).toBeVisible();
+});
+
+test("an ordered section keeps its items in text order", async ({ page }) => {
+  await page.goto("/");
+  const prompts = await page.evaluate(() => {
+    const items = ["(1) a ___", "(2) b ___", "(3) c ___", "(4) d ___", "(5) e ___", "(6) f ___"]
+      .map((prompt) => ({ prompt, options: ["x", "y"], answer: "x" }));
+    const content = { id: "t", sections: [{ id: "cloze", type: "choice", ordered: true, passage: "text", items }] };
+    return School.engine.buildRun(content, { length: 10 }).cards.map((c) => c.item.prompt);
+  });
+  expect(prompts).toEqual(["(1) a ___", "(2) b ___", "(3) c ___", "(4) d ___", "(5) e ___", "(6) f ___"]);
+});
