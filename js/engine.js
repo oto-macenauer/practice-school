@@ -12,7 +12,7 @@
  * "Potvrdit" button between choosing an option and evaluating it, `autoNext`
  * (on by default) moves on by itself once the answer was right.
  *
- * Section types: choice, match, write, spell, order, gap-text (see docs/PLAN.md §4).
+ * Section types: choice, match, write, spell, order, gap-text, essay (see docs/PLAN.md §4).
  */
 School.engine = (() => {
   const { shuffle, esc, el, normalize, sameSentence, speakButton, plural } = School.util;
@@ -73,7 +73,8 @@ School.engine = (() => {
       s: section._idx,
       type: section.type,
       key: itemKey(section, item),
-      points: 1,
+      // An essay earns one point per ticked self-check criterion.
+      points: section.type === "essay" ? section.checklist.length : 1,
       item: Object.assign({}, item)
     };
     if (passage) card.passage = passage;
@@ -416,7 +417,7 @@ School.engine = (() => {
         setTimeout(() => {
           if (signal.aborted) return;
           document.addEventListener("click", (e) => {
-            if (!e.target.closest("button, a, input, select, summary, label")) advance();
+            if (!e.target.closest("button, a, input, select, textarea, summary, label")) advance();
           }, { signal });
           document.addEventListener("keydown", (e) => {
             if (e.key === "Enter" && !e.target.closest("button, a, input, select, textarea")) {
@@ -472,10 +473,16 @@ School.engine = (() => {
         }
 
         feedback.className = "feedback visible " + (allRight ? "ok" : "fail");
-        let html = allRight
-          ? `<strong>${young ? "Výborně! 🎉" : "Správně!"}</strong>`
-          : `<strong>${points ? "Částečně správně." : "Chyba."}</strong>` +
-            (correctText ? ` Správně je: <span class="correct-answer">${esc(correctText)}</span>` : "");
+        let html;
+        if (card.type === "essay") {
+          html = `<strong>Sebehodnocení: ${points} / ${card.points}</strong>` +
+            (allRight ? " Skvělá práce!" : " Co chybělo, zkus příště – úkol najdeš v Chybách.");
+        } else {
+          html = allRight
+            ? `<strong>${young ? "Výborně! 🎉" : "Správně!"}</strong>`
+            : `<strong>${points ? "Částečně správně." : "Chyba."}</strong>` +
+              (correctText ? ` Správně je: <span class="correct-answer">${esc(correctText)}</span>` : "");
+        }
         if (card.item.explanation) html += `<div class="explanation">${esc(card.item.explanation)}</div>`;
         feedback.innerHTML = html;
 
@@ -752,6 +759,71 @@ School.engine = (() => {
         opts.done(ok ? 1 : 0, it.answer, built);
       });
       draw();
+    },
+
+    /**
+     * Free writing (PET Writing). Nothing to grade automatically: the kid writes, then sees
+     * the model answer and ticks the section's checklist; each tick is one point.
+     */
+    essay(body, card, opts) {
+      const it = card.item;
+      const target = it.words || 100;
+      addPrompt(body, it.prompt, opts);
+      if (it.text) {
+        body.appendChild(el("div", "essay-text",
+          String(it.text).split(/\n\s*\n/).map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")));
+      }
+      if (it.notes && it.notes.length) {
+        body.appendChild(el("div", "essay-notes",
+          "<strong>📝 Tvoje poznámky – napiš o všech:</strong><ul>" + it.notes.map((n) => `<li>${esc(n)}</li>`).join("") + "</ul>"));
+      }
+
+      const input = el("textarea", "essay-input");
+      input.rows = 10;
+      input.placeholder = `Napiš sem asi ${target} slov…`;
+      input.spellcheck = false;
+      body.appendChild(input);
+      const count = el("div", "essay-count");
+      body.appendChild(count);
+      const submit = el("button", "btn btn-primary essay-submit", "Hotovo – ukaž vzor");
+      submit.type = "button";
+      body.appendChild(submit);
+
+      const words = () => input.value.trim().split(/\s+/).filter(Boolean).length;
+      const minWords = Math.round(target / 4);
+      function updateCount() {
+        const n = words();
+        count.textContent = `${n} ${plural(n, "slovo", "slova", "slov")} (cíl asi ${target})`;
+        count.className = "essay-count " + (n < target * 0.8 ? "under" : n > target * 1.4 ? "over" : "ok");
+        submit.disabled = n < minWords;
+      }
+      input.addEventListener("input", updateCount);
+      updateCount();
+      setTimeout(() => input.focus({ preventScroll: true }), 0);
+
+      submit.addEventListener("click", () => {
+        input.readOnly = true;
+        submit.hidden = true;
+        const model = el("details", "essay-model");
+        model.open = true;
+        model.innerHTML = "<summary>Vzorová odpověď</summary>" +
+          String(it.model).split(/\n\s*\n/).map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+        body.appendChild(model);
+
+        const check = el("fieldset", "essay-check");
+        check.innerHTML = "<legend>Zkontroluj svůj text – co platí?</legend>" +
+          opts.section.checklist.map((c) => `<label class="check-row"><input type="checkbox"> <span>${esc(c)}</span></label>`).join("");
+        body.appendChild(check);
+        const rate = el("button", "btn btn-primary essay-rate", "Ohodnotit");
+        rate.type = "button";
+        body.appendChild(rate);
+        rate.addEventListener("click", () => {
+          const boxes = [...check.querySelectorAll("input")];
+          boxes.forEach((b) => { b.disabled = true; });
+          rate.hidden = true;
+          opts.done(boxes.filter((b) => b.checked).length, "", input.value.trim());
+        });
+      });
     },
 
     "gap-text"(body, card, opts) {

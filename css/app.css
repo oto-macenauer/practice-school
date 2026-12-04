@@ -278,6 +278,18 @@ a.subject-tile:hover { transform: translateY(-2px); }
 .passage summary { cursor: pointer; font-weight: 600; color: var(--muted); }
 .passage p { margin: .5rem 0; }
 
+.essay-text { background: var(--surface-2); border-left: 4px solid var(--primary); border-radius: 10px; padding: .4rem 1rem; margin-bottom: .75rem; }
+.essay-text p { margin: .5rem 0; }
+.essay-notes ul { margin: .3rem 0 .75rem; }
+.essay-input { width: 100%; box-sizing: border-box; min-height: 12rem; padding: .6rem .8rem; font: inherit; font-size: 1.05rem; line-height: 1.5; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+.essay-input[readonly] { background: var(--surface-2); }
+.essay-count { margin: .3rem 0 .75rem; color: var(--muted); font-size: .9rem; }
+.essay-count.ok { color: var(--primary-text); font-weight: 600; }
+.essay-model { background: var(--primary-soft); border-radius: 10px; padding: .6rem 1rem; margin: 1rem 0; }
+.essay-model summary { cursor: pointer; font-weight: 600; }
+.essay-check { border: 1px solid var(--border); border-radius: 10px; padding: .5rem 1rem; margin: 0 0 .75rem; }
+.essay-check .check-row { align-items: flex-start; margin: .6rem 0; }
+
 .prompt-row { display: flex; align-items: flex-start; gap: .75rem; margin: .5rem 0 1rem; }
 .prompt { flex: 1; font-size: 1.25rem; font-weight: 600; }
 .gap { display: inline-block; min-width: 2ch; padding: 0 .3rem; border-bottom: 3px solid var(--primary); color: var(--primary); text-align: center; }
