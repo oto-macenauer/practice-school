@@ -802,6 +802,36 @@ School.CATALOG = [
     "file": "content/5/cestina/ctvrtletni-pisemka.js"
   },
   {
+    "id": "5-cestina-slovesa",
+    "grade": 5,
+    "subject": "cestina",
+    "kind": "lesson",
+    "title": "Slovesa",
+    "description": "Infinitiv, osoba, číslo, čas, způsob, tvary jednoduché a složené, zvratná slovesa",
+    "icon": "📖",
+    "file": "content/5/cestina/slovesa.js"
+  },
+  {
+    "id": "5-cestina-slova-podle-vyznamu",
+    "grade": 5,
+    "subject": "cestina",
+    "kind": "practice",
+    "title": "Slova podle významu",
+    "description": "Synonyma, antonyma, homonyma, slova jednoznačná a mnohoznačná, nadřazená a podřazená, citově zabarvená",
+    "icon": "🔤",
+    "file": "content/5/cestina/slova-podle-vyznamu.js"
+  },
+  {
+    "id": "5-cestina-slovni-druhy-slovesa-test",
+    "grade": 5,
+    "subject": "cestina",
+    "kind": "test",
+    "title": "Test – slovní druhy a slovesa",
+    "description": "Určování slovních druhů, mluvnické kategorie sloves, tvary sloves, slova podle významu",
+    "icon": "📝",
+    "file": "content/5/cestina/slovni-druhy-slovesa-test.js"
+  },
+  {
     "id": "5-matematika-prevody-a-pocitani",
     "grade": 5,
     "subject": "matematika",
@@ -842,6 +872,36 @@ School.CATALOG = [
     "file": "content/5/matematika/ctvrtletni-pisemka.js"
   },
   {
+    "id": "5-matematika-zlomky",
+    "grade": 5,
+    "subject": "matematika",
+    "kind": "lesson",
+    "title": "Zlomky",
+    "description": "Výklad a procvičení: čitatel a jmenovatel, část z celku, porovnávání, sčítání a odčítání se stejným jmenovatelem",
+    "icon": "🍕",
+    "file": "content/5/matematika/zlomky.js"
+  },
+  {
+    "id": "5-matematika-zlomky-test",
+    "grade": 5,
+    "subject": "matematika",
+    "kind": "test",
+    "title": "Test – zlomky",
+    "description": "Část z celku, porovnávání, sčítání a odčítání zlomků se stejným jmenovatelem, slovní úlohy",
+    "icon": "📝",
+    "file": "content/5/matematika/zlomky-test.js"
+  },
+  {
+    "id": "5-matematika-obvod-obsah-prumer",
+    "grade": 5,
+    "subject": "matematika",
+    "kind": "practice",
+    "title": "Čtverec a obdélník, průměr, pořadí operací",
+    "description": "Vlastnosti čtverce a obdélníku, obvod a obsah, aritmetický průměr, pořadí početních operací",
+    "icon": "📐",
+    "file": "content/5/matematika/obvod-obsah-prumer.js"
+  },
+  {
     "id": "5-prirodoveda-rostliny-a-houby",
     "grade": 5,
     "subject": "prirodoveda",
@@ -880,5 +940,25 @@ School.CATALOG = [
     "description": "Živá a neživá příroda, houby a rostliny",
     "icon": "🗓️",
     "file": "content/5/prirodoveda/ctvrtletni-pisemka.js"
+  },
+  {
+    "id": "5-prirodoveda-vesmir",
+    "grade": 5,
+    "subject": "prirodoveda",
+    "kind": "lesson",
+    "title": "Vesmír a sluneční soustava",
+    "description": "Slunce a hvězdy, osm planet, pohyby Země, den a noc, roční období, Měsíc a jeho fáze, komety a meteority",
+    "icon": "🪐",
+    "file": "content/5/prirodoveda/vesmir.js"
+  },
+  {
+    "id": "5-prirodoveda-vesmir-test",
+    "grade": 5,
+    "subject": "prirodoveda",
+    "kind": "test",
+    "title": "Test – vesmír a sluneční soustava",
+    "description": "Slunce a hvězdy, planety, pohyby Země, Měsíc, tělesa ve vesmíru",
+    "icon": "📝",
+    "file": "content/5/prirodoveda/vesmir-test.js"
   }
 ];
