@@ -185,7 +185,7 @@ School.print = (() => {
   }
 
   function answerOf(c) {
-    if (c.type === "spell") return c.item.word;
+    if (c.type === "spell" || c.type === "letters" || c.type === "scramble") return c.item.word;
     if (c.type === "gap-text") return c.item.blanks.map((b, i) => (i + 1) + ") " + b).join(", ");
     if (c.type === "essay") return "Vzor: " + c.item.model;
     return c.item.answer;
@@ -207,6 +207,12 @@ School.print = (() => {
       div.innerHTML = n + gap(it.prompt) + (/_{2,}/.test(it.prompt) ? "" : '<div class="print-line"></div>');
     } else if (c.type === "spell") {
       div.innerHTML = n + `<em>Diktát:</em> ${esc(it.hint || "")} <span class="print-blank"></span>`;
+    } else if (c.type === "letters") {
+      const pattern = [...it.word].map((ch, i) =>
+        !/\p{L}/u.test(ch) ? (ch === " " ? "&nbsp;&nbsp;" : esc(ch)) : it.show.indexOf(i) !== -1 ? esc(ch) : "_").join(" ");
+      div.innerHTML = n + `${esc(it.hint)} <em>(${esc(it.pos || "")})</em>: <span class="print-letters">${pattern}</span>`;
+    } else if (c.type === "scramble") {
+      div.innerHTML = n + `${esc(it.hint)}: <span class="print-letters">${it.letters.map(esc).join(" ")}</span> <span class="print-blank"></span>`;
     } else if (c.type === "order") {
       div.innerHTML = n + it.words.map(esc).join(" &nbsp;/&nbsp; ") + '<div class="print-line"></div>';
     } else if (c.type === "essay") {

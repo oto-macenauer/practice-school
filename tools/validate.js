@@ -11,7 +11,8 @@ const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const KINDS = ["lesson", "practice", "test"];
-const TYPES = ["choice", "match", "write", "spell", "order", "gap-text", "essay"];
+const TYPES = ["choice", "match", "write", "spell", "letters", "scramble", "order", "gap-text", "essay"];
+const TYPED = ["write", "spell", "letters", "essay"];
 const LESSON_BLOCKS = ["text", "image", "table"];
 
 let notation = null;   // School.notation, loaded from js/notation.js below
@@ -38,7 +39,7 @@ function stripPunct(w) {
 /** Mistake key per item, must match School.engine.itemKey (PLAN §4). */
 function itemKey(type, item, sectionId, n) {
   if (type === "gap-text") return `${sectionId}|#${n}`;
-  if (type === "spell") return `${sectionId}|${item.word}`;
+  if (type === "spell" || type === "letters" || type === "scramble") return `${sectionId}|${item.word}`;
   if (type === "order") return `${sectionId}|${item.answer}`;
   const grid = item.grid ? "|" + item.grid.map((r) => r.join(" ")).join("/") : "";
   const staff = item.staff ? "|" + notation.key(item.staff) : "";
@@ -85,7 +86,7 @@ function checkSection(where, s, grade, kind, keys) {
   if (!TYPES.includes(s.type)) return err(where, `unknown section type ${JSON.stringify(s.type)}`);
   imageExists(where, s.image);
 
-  if (grade <= 3 && (s.type === "write" || s.type === "spell" || s.type === "essay")) warn(where, `${s.type} in grade ${grade} (young UI has no typing)`);
+  if (grade <= 3 && TYPED.includes(s.type)) warn(where, `${s.type} in grade ${grade} (young UI has no typing)`);
 
   if (s.type === "essay") {
     // Self-assessed, so it has no place in a graded test.
@@ -157,6 +158,15 @@ function checkSection(where, s, grade, kind, keys) {
       case "spell":
         if (typeof it.word !== "string" || !it.word) err(w, "spell: needs word");
         break;
+      case "letters":
+        if (typeof it.word !== "string" || !it.word || !it.hint) { err(w, "letters: needs word and hint"); break; }
+        if (!Array.isArray(it.show) || !it.show.every((i) => /\p{L}/u.test([...it.word][i] || ""))) err(w, `letters: show ${JSON.stringify(it.show)} must point at letters of ${JSON.stringify(it.word)}`);
+        else if (it.show.length >= [...it.word].filter((ch) => /\p{L}/u.test(ch)).length) err(w, "letters: nothing left to fill in");
+        break;
+      case "scramble":
+        if (typeof it.word !== "string" || !it.hint) err(w, "scramble: needs word and hint");
+        else if (!/^\p{L}{2,}$/u.test(it.word)) err(w, `scramble: ${JSON.stringify(it.word)} must be one word of letters`);
+        break;
       case "order": {
         if (!Array.isArray(it.words) || typeof it.answer !== "string") { err(w, "order: needs words[] and answer"); break; }
         const a = it.words.map(stripPunct).sort().join(" ");
@@ -185,6 +195,8 @@ function main() {
   // Content files may draw staves (lesson figures), so the renderer must exist.
   load("js/notation.js", School);
   notation = School.notation;
+  // Vocabulary topics build their sections with School.vocab.topic.
+  load("js/vocab.js", School);
 
   load("content/subjects.js", School);
   load("content/catalog.js", School);

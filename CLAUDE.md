@@ -18,7 +18,7 @@ npx playwright test --config tests/playwright.config.js   # UI tests (desktop + 
 
 ## Architecture
 
-Single page (`index.html`), hash router in `js/app.js`. Classic scripts, global `School` namespace — **load order in index.html matters**: util → store → content/subjects → content/catalog → catalog → notation → engine → print → legacy-import → views → app.
+Single page (`index.html`), hash router in `js/app.js`. Classic scripts, global `School` namespace — **load order in index.html matters**: util → store → content/subjects → content/catalog → catalog → notation → vocab → engine → print → legacy-import → views → app.
 
 - `js/store.js` — **all persistence goes through `School.Store`** (async). Never touch localStorage from views/engine. `LocalStore` now; a REST adapter will replace it.
 - `js/catalog.js` — reads `School.CATALOG`; lazy-loads item files via `<script>` injection.
@@ -36,7 +36,9 @@ Profiles are local (name, grade, avatar). Grade ≤ 3 → `body.young` (bigger U
 3. Images go to `content/<grade>/<subject>/img/`.
 4. `node tools/validate.js`.
 
-Section types (full schema in `docs/PLAN.md` §4): `choice` `{prompt, options, answer, explanation?, say?, grid?}` (answer is the option string, `___` = gap, `grid` = emoji/number table with `"?"` cell for logic puzzles, `staff` = notová osnova drawn by `js/notation.js`), `match` `{prompt, answer}`, `write` `{prompt, answer, accept?}`, `spell` `{word, hint?}`, `order` `{words, answer}`, `gap-text` (section-level `text`/`wordBank`/`blanks`), `essay` `{prompt, text?, notes?, model, words?}` + section `checklist` (self-assessed writing, one point per ticked criterion; not in tests). Section options: `pick` (number or `"auto"`), `group` + item-level `groups`, `passage` / `passages`, `drill` (choice with `___` prompts; when every section is `drill`, print makes full A4 pages of examples in columns — generated math, e.g. `content/3/matematika/`).
+Section types (full schema in `docs/PLAN.md` §4): `choice` `{prompt, options, answer, explanation?, say?, grid?}` (answer is the option string, `___` = gap, `grid` = emoji/number table with `"?"` cell for logic puzzles, `staff` = notová osnova drawn by `js/notation.js`), `match` `{prompt, answer}`, `write` `{prompt, answer, accept?}`, `spell` `{word, hint?}`, `letters` `{word, hint, pos?, show}` (letter boxes, `show` letters given), `scramble` `{word, hint, pos?}` (tap shuffled letters), `order` `{words, answer}`, `gap-text` (section-level `text`/`wordBank`/`blanks`), `essay` `{prompt, text?, notes?, model, words?}` + section `checklist` (self-assessed writing, one point per ticked criterion; not in tests). Section options: `pick` (number or `"auto"`), `group` + item-level `groups`, `passage` / `passages`, `drill` (choice with `___` prompts; when every section is `drill`, print makes full A4 pages of examples in columns — generated math, e.g. `content/3/matematika/`).
+
+PET vocabulary (`content/5/anglictina/pet-vocab-*.js`) is a word list per Cambridge topic; `School.vocab.topic` (`js/vocab.js`) builds the six exercise sections from it (PLAN §4 Slovíčka).
 
 **Content ids and section ids are progress keys** — renaming them loses kids' results and mistakes.
 
@@ -50,7 +52,7 @@ Section types (full schema in `docs/PLAN.md` §4): `choice` `{prompt, options, a
 
 ## Content rules
 
-- Grades 1–3: no `write` / `spell` sections (validator warns). Short sentences, simple words.
+- Grades 1–3: no `write` / `spell` / `letters` sections (validator warns). Short sentences, simple words.
 - Don't make the correct answer the longest option (validator warns above 60 %).
 - Listening: comprehension questions about spoken text (`say`), never "type what you heard" (except `spell`).
 - Don't reference songs or materials not in the app.

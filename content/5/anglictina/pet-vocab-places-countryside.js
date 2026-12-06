@@ -1,0 +1,42 @@
+// PET (B1 Preliminary) slovíčka – téma Places: Countryside, podle Cambridge B1 Preliminary Vocabulary List
+// (Appendix 2). Věty jsou vlastní; cvičení z nich skládá School.vocab.topic (js/vocab.js).
+School.register(School.vocab.topic({
+  id: "5-anglictina-pet-vocab-places-countryside",
+  words: [
+    ["area", "n", "oblast", "This ___ of the country is famous for its lakes.", { syn: ["region"] }],
+    ["region", "n", "kraj", "Wine is made in the southern ___ of Moravia.", { syn: ["area"] }],
+    ["scenery", "n", "krajina (scenérie)", "We stopped the car to enjoy the beautiful ___ of hills and lakes."],
+    ["land", "n", "půda (pozemek)", "The farmer owns a lot of ___ where he grows wheat.", { syn: ["field"] }],
+    ["earth", "n", "hlína", "Dig a hole in the ___ and plant the seeds.", { syn: ["sand"] }],
+    ["village", "n", "vesnice", "My grandma lives in a small ___ with one shop and a church."],
+    ["farm", "n", "farma", "On my uncle's ___ there are cows, pigs and chickens."],
+    ["field", "n", "pole", "The tractor is working in the ___ of corn."],
+    ["path", "n", "stezka", "Follow the narrow ___ through the trees to the lake."],
+    ["railway", "n", "železnice", "A new ___ goes through the valley, so trains can reach the village."],
+    ["canal", "n", "kanál (průplav)", "Boats travel along the ___ that people built between the two rivers."],
+    ["campsite", "n", "kemp", "We put up our tent at the ___ near the river."],
+    ["forest", "n", "les", "Bears and wolves live deep in the dark ___.", { syn: ["wood", "rainforest"] }],
+    ["wood", "n", "lesík", "Behind our village there's a ___ – it's too small to be a forest, but it's full of mushrooms.", { syn: ["forest"] }],
+    ["rainforest", "n", "deštný prales", "In the hot, wet ___ in Brazil it rains almost every day."],
+    ["hill", "n", "kopec", "We walked up the grassy ___ behind the village – it wasn't very high."],
+    ["mountain", "n", "hora", "Sněžka is the highest ___ in the Czech Republic."],
+    ["valley", "n", "údolí", "The river runs through a deep ___ between two mountains."],
+    ["rock", "n", "skála", "We sat on a big flat ___ by the river and ate our sandwiches.", { syn: ["cliff"] }],
+    ["cliff", "n", "útes", "Don't go too close to the edge of the ___ – it's a long way down to the sea."],
+    ["desert", "n", "poušť", "It almost never rains in the ___, and there is sand everywhere."],
+    ["sand", "n", "písek", "The children built a castle out of ___ on the beach."],
+    ["river", "n", "řeka", "The Vltava is the longest ___ in the Czech Republic."],
+    ["stream", "n", "potok", "We jumped over a little ___ in the forest."],
+    ["waterfall", "n", "vodopád", "The water of the ___ falls fifty metres into the river below with a loud noise."],
+    ["lake", "n", "jezero", "We took a boat to the middle of the ___ – the water was calm and fresh, not salty."],
+    ["sea", "n", "moře", "The water in the ___ is salty, and you can see ships and waves.", { syn: ["ocean"] }],
+    ["ocean", "n", "oceán", "The Pacific is the biggest ___ on Earth."],
+    ["seaside", "n", "přímoří", "We live far from the sea, so every summer we go to the ___ in Croatia."],
+    ["beach", "n", "pláž", "We lay on the ___ and built sandcastles."],
+    ["bay", "n", "zátoka", "The boats are safe from the wind in the quiet ___.", { syn: ["harbour"] }],
+    ["island", "n", "ostrov", "You can only get to the ___ by boat because there's water all around it."],
+    ["harbour", "n", "přístav", "The fishing boats come back and tie up in the ___ every evening.", { syn: ["port"] }],
+    ["port", "n", "přístav (město)", "Hamburg is a big ___ where ships from all over the world arrive.", { syn: ["harbour"] }],
+    ["sky", "n", "obloha", "On a clear night the ___ is full of stars."]
+  ]
+}));

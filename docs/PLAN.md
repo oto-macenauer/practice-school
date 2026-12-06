@@ -114,11 +114,19 @@ prompts are mistake keys.
 | `match` | `{ prompt, answer }` | Options = answer + 3 distinct answers from other items in section. Print: two columns. |
 | `write` | `{ prompt, answer, accept?[] }` | Typed answer, case/space-insensitive. Not allowed for grades 1–3. |
 | `spell` | `{ word, hint? }` | Word is spoken, kid types it. Not allowed for grades 1–3. |
+| `letters` | `{ word, hint, pos?, show[] }` | One box per letter; the letters at the `show` indexes are given, the kid types the rest. `hint` (Czech meaning) and `pos` (word class) are the clue. Spaces and hyphens are shown, not typed. Not allowed for grades 1–3. |
+| `scramble` | `{ word, hint, pos? }` | The word's letters are shuffled; the kid taps them into order. One word of letters only. |
 | `order` | `{ words[], answer }` | Tap words to build sentence. |
 | `gap-text` | section-level `{ text, wordBank[], blanks[] }` | `{1}`, `{2}` placeholders; one card, one point per blank. |
 | `essay` | `{ prompt, text?, notes?[], model, words? }` + section-level `checklist[]` | Free writing (PET Writing). Textarea with word count (`words`, default 100); after submitting, the `model` answer shows and the kid ticks the `checklist` – one point per tick. Self-assessed, so not allowed in `test` items. Print: writing lines, model in the key. |
 
 Old-type mapping: history MC → `choice`; czech `fill-choice` → `choice` (`before___after`); czech `syllable-split`/`match-pair`/`reading-comprehension` → `choice`; czech `word-order` → `order`; english `fill-choice`/`reading`/`listen-comprehension` → `choice`; english `match` → `match`; `fill-write` → `write`; `spell` → `spell`; `gap-fill` → `gap-text`.
+
+### Slovíčka (`js/vocab.js`)
+
+PET vocabulary topics (`content/5/anglictina/pet-vocab-<topic>.js`, one per Cambridge B1 topic list) are plain word lists:
+`School.register(School.vocab.topic({ id, words: [[english, pos, czech, sentence, { syn }?], …] }))`.
+The helper builds six sections: `vyznam` (EN → CZ choice), `preklad` (CZ → EN choice), `veta` (sentence gap choice), `presmycka` (scramble), `pismena` (letters, first letter + one more given) and `diktat` (spell). Wrong options come from the same topic, same word class first, with a fixed seed; `syn` lists words close enough to fit the same sentence, so they are never wrong options for each other. English and Czech must each be unique within a topic. Sentences are original and contain exactly one `___` for the exact entry text.
 
 ### Notová osnova (`js/notation.js`)
 
@@ -132,7 +140,7 @@ Old-type mapping: history MC → `choice`; czech `fill-choice` → `choice` (`be
 
 `School.notation.key(staff)` gives the staff's part of the mistake key; `School.notation.step(note)` parses a note name (the validator uses it to catch typos).
 
-Mistake key per item: `<sectionId>|<text>` where text = `prompt` (choice/match/write), `word` (spell), `answer` (order); gap-text blanks use `<sectionId>|#<n>`. Items with a `grid` or `staff` append the picture's own key, because such puzzles share prompts. The section prefix keeps identical prompts in different sections apart; old history mistakes (question text) import as `otazky|<text>`.
+Mistake key per item: `<sectionId>|<text>` where text = `prompt` (choice/match/write), `word` (spell/letters/scramble), `answer` (order); gap-text blanks use `<sectionId>|#<n>`. Items with a `grid` or `staff` append the picture's own key, because such puzzles share prompts. The section prefix keeps identical prompts in different sections apart; old history mistakes (question text) import as `otazky|<text>`.
 
 ## 5. Store API (async, adapter-swappable)
 

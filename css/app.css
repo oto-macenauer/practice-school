@@ -359,6 +359,21 @@ body.young .staff-wrap svg.staff { transform: scale(1.15); transform-origin: cen
 }
 .word-chip.in-answer { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-text); }
 .word-chip.placed { visibility: hidden; }
+.letter-tiles .word-chip { min-width: 44px; padding: .3rem .6rem; font-size: 1.25rem; font-weight: 700; }
+
+.word-class { color: var(--muted); margin: -.5rem 0 1rem; }
+.letters-form { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.letter-boxes { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.letter-boxes .letter-box {
+  width: 2.4rem; height: 2.9rem; margin: 0; padding: 0;
+  font: inherit; font-size: 1.4rem; font-weight: 700; text-align: center; text-transform: lowercase;
+  border: 2px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text);
+}
+.letter-boxes .letter-box.shown { display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--muted); }
+.letter-boxes .letter-box.correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.letter-boxes .letter-box.incorrect { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.letter-space { width: .9rem; }
+.letter-fixed { font-size: 1.4rem; font-weight: 700; }
 
 .gap-text { line-height: 2.4; font-size: 1.05rem; margin-bottom: .75rem; }
 .gap-select { display: inline-block; width: auto; min-height: 38px; margin: 0 .2rem; padding: .1rem .4rem; }
@@ -443,6 +458,7 @@ body.young .next-btn { min-height: 68px; font-size: 1.3rem; }
   .item-card { flex-direction: column; gap: .5rem; }
   .chip-name { max-width: 7ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hud { gap: .4rem; }
+  .letter-boxes .letter-box { width: 1.9rem; height: 2.5rem; font-size: 1.2rem; }
 }
 
 /* ==========================================================================
@@ -464,6 +480,7 @@ body.young .next-btn { min-height: 68px; font-size: 1.3rem; }
 .print-num { font-weight: 700; }
 .print-options { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin: .2rem 0 0 1.5rem; }
 .print-blank { display: inline-block; min-width: 9rem; border-bottom: 1px solid #000; }
+.print-letters { font-family: monospace; font-size: 1.15rem; letter-spacing: .1em; white-space: nowrap; }
 .print-blank.short { min-width: 3rem; }
 .print-line { border-bottom: 1px solid #000; height: 1.8rem; }
 .print-bank { border: 1px dashed #000; padding: .3rem .6rem; margin: .3rem 0 .6rem; }
