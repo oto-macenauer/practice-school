@@ -12,7 +12,7 @@
  * "Potvrdit" button between choosing an option and evaluating it, `autoNext`
  * (on by default) moves on by itself once the answer was right.
  *
- * Section types: choice, match, write, spell, order, gap-text, essay (see docs/PLAN.md §4).
+ * Section types: choice, match, write, spell, letters, scramble, order, gap-text, essay (see docs/PLAN.md §4).
  */
 School.engine = (() => {
   const { shuffle, esc, el, normalize, sameSentence, speakButton, plural } = School.util;
@@ -32,7 +32,7 @@ School.engine = (() => {
    */
   function itemKey(section, item) {
     let base = item.prompt;
-    if (section.type === "spell") base = item.word;
+    if (section.type === "spell" || section.type === "letters" || section.type === "scramble") base = item.word;
     else if (section.type === "order") base = item.answer;
     // Grid and staff puzzles share a prompt ("Jaká je to nota?"); the picture tells them apart.
     if (item.grid) base += "|" + item.grid.map((r) => r.join(" ")).join("/");
@@ -89,8 +89,18 @@ School.engine = (() => {
       card.item.options = shuffle([item.answer].concat(others.slice(0, MATCH_OPTIONS - 1)));
     } else if (section.type === "order") {
       card.item.words = shuffle(item.words);
+    } else if (section.type === "scramble") {
+      card.item.letters = scrambled(item.word);
     }
     return card;
+  }
+
+  /** Letters in random order, never left as the word itself (unless every letter is the same). */
+  function scrambled(word) {
+    const letters = [...word];
+    let mixed = shuffle(letters);
+    for (let i = 0; i < 10 && mixed.join("") === word; i++) mixed = shuffle(letters);
+    return mixed;
   }
 
   function gapCard(section) {
@@ -520,6 +530,8 @@ School.engine = (() => {
     const it = card.item;
     if (card.type === "spell") return "🔊 " + (it.hint || "Napiš slovo, které slyšíš");
     if (card.type === "order") return "Seřaď slova: " + it.words.join(" / ");
+    if (card.type === "letters") return "Doplň písmena: " + it.hint;
+    if (card.type === "scramble") return "Přesmyčka: " + it.hint;
     if (card.type === "gap-text") return section.title;
     return it.prompt || it.say || "";
   }
@@ -676,6 +688,138 @@ School.engine = (() => {
     setTimeout(() => input.focus({ preventScroll: true }), 0);
   }
 
+  /**
+   * Tap tiles (words of a sentence, letters of a word) into the answer row; tap a placed
+   * tile to put it back. `joiner` glues the tiles into the answer text.
+   */
+  function renderTiles(body, tiles, { builtLabel, bankLabel, joiner, tileClass, isRight, answer }, opts) {
+    const placed = []; // indexes into tiles
+    body.appendChild(el("div", "word-label", builtLabel));
+    const answerArea = el("div", "word-answer" + (tileClass ? " " + tileClass : ""));
+    body.appendChild(answerArea);
+    body.appendChild(el("div", "word-label", bankLabel));
+    const bank = el("div", "word-bank" + (tileClass ? " " + tileClass : ""));
+    body.appendChild(bank);
+    const check = el("button", "btn btn-primary", "Zkontrolovat");
+    check.type = "button";
+    check.disabled = true;
+    body.appendChild(check);
+    let locked = false;
+
+    function draw() {
+      answerArea.innerHTML = "";
+      bank.innerHTML = "";
+      placed.forEach((ti, pos) => {
+        const chip = el("button", "word-chip in-answer", esc(tiles[ti]));
+        chip.type = "button";
+        chip.disabled = locked;
+        chip.addEventListener("click", () => { placed.splice(pos, 1); draw(); });
+        answerArea.appendChild(chip);
+      });
+      tiles.forEach((t, ti) => {
+        const used = placed.indexOf(ti) !== -1;
+        const chip = el("button", "word-chip" + (used ? " placed" : ""), esc(t));
+        chip.type = "button";
+        chip.disabled = used || locked;
+        chip.addEventListener("click", () => { placed.push(ti); draw(); });
+        bank.appendChild(chip);
+      });
+      check.disabled = locked || placed.length !== tiles.length;
+    }
+
+    check.addEventListener("click", () => {
+      locked = true;
+      const built = placed.map((i) => tiles[i]).join(joiner);
+      const ok = isRight(built);
+      if (opts.reveal) answerArea.classList.add(ok ? "correct" : "incorrect");
+      draw();
+      check.hidden = true;
+      opts.done(ok ? 1 : 0, answer, built);
+    });
+    draw();
+  }
+
+  /** Czech meaning, word class and length: the clue for the letter exercises. */
+  function addWordHint(body, it) {
+    const count = [...it.word].filter((ch) => /\p{L}/u.test(ch)).length;
+    body.appendChild(el("div", "prompt-row",
+      `<div class="prompt">${esc(it.hint)}</div>`));
+    body.appendChild(el("p", "word-class",
+      (it.pos ? esc(it.pos) + " · " : "") + `${count} ${plural(count, "písmeno", "písmena", "písmen")}`));
+  }
+
+  /**
+   * One box per letter: the `show` letters are given, the kid types the rest. Typing moves
+   * on to the next box, Backspace in an empty box goes back, and a whole word typed or
+   * suggested by the keyboard into one box spreads over the following boxes.
+   */
+  function renderLetterBoxes(body, it, opts) {
+    const form = el("form", "letters-form");
+    const row = el("div", "letter-boxes");
+    const inputs = [];
+    const chars = [...it.word];
+    chars.forEach((ch, i) => {
+      if (!/\p{L}/u.test(ch)) {
+        row.appendChild(el("span", ch === " " ? "letter-space" : "letter-fixed", ch === " " ? "" : esc(ch)));
+      } else if (it.show.indexOf(i) !== -1) {
+        row.appendChild(el("span", "letter-box shown", esc(ch)));
+      } else {
+        const input = el("input", "letter-box");
+        input.type = "text";
+        input.autocomplete = "off";
+        input.spellcheck = false;
+        input.setAttribute("autocapitalize", "off");
+        input.setAttribute("autocorrect", "off");
+        input.setAttribute("aria-label", `Písmeno ${i + 1}`);
+        input.dataset.pos = i;
+        inputs.push(input);
+        row.appendChild(input);
+      }
+    });
+    form.appendChild(row);
+    const submit = el("button", "btn btn-primary", "Zkontrolovat");
+    submit.type = "submit";
+    form.appendChild(submit);
+    body.appendChild(form);
+
+    inputs.forEach((input, k) => {
+      input.addEventListener("input", () => {
+        const typed = [...input.value.replace(/\s/g, "")];
+        input.value = typed[0] || "";
+        typed.slice(1).forEach((ch, j) => { if (inputs[k + 1 + j]) inputs[k + 1 + j].value = ch; });
+        if (!typed.length) return;
+        const nextEmpty = inputs.find((x, j) => j > k && !x.value);
+        (nextEmpty || inputs[Math.min(k + typed.length, inputs.length - 1)]).focus();
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && k > 0) {
+          e.preventDefault();
+          inputs[k - 1].value = "";
+          inputs[k - 1].focus();
+        }
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const empty = inputs.find((x) => !x.value);
+      if (empty) { empty.focus(); return; }
+      const built = chars.map((ch, i) => {
+        const input = inputs.find((x) => +x.dataset.pos === i);
+        return input ? input.value : ch;
+      }).join("");
+      const ok = normalize(built) === normalize(it.word);
+      inputs.forEach((input) => {
+        input.disabled = true;
+        const right = normalize(input.value) === normalize(chars[+input.dataset.pos]);
+        if (opts.reveal) input.classList.add(right ? "correct" : "incorrect");
+      });
+      submit.disabled = true;
+      opts.done(ok ? 1 : 0, ok ? "" : it.word, built);
+    });
+    setTimeout(() => { if (inputs[0]) inputs[0].focus({ preventScroll: true }); }, 0);
+  }
+
   const RENDERERS = {
     choice(body, card, opts) {
       const it = card.item;
@@ -715,50 +859,25 @@ School.engine = (() => {
 
     order(body, card, opts) {
       const it = card.item;
-      const placed = []; // indexes into it.words
-      body.appendChild(el("div", "word-label", "Tvoje věta:"));
-      const answerArea = el("div", "word-answer");
-      body.appendChild(answerArea);
-      body.appendChild(el("div", "word-label", "Slova:"));
-      const bank = el("div", "word-bank");
-      body.appendChild(bank);
-      const check = el("button", "btn btn-primary", "Zkontrolovat");
-      check.type = "button";
-      check.disabled = true;
-      body.appendChild(check);
-      let locked = false;
+      renderTiles(body, it.words, {
+        builtLabel: "Tvoje věta:", bankLabel: "Slova:", joiner: " ",
+        isRight: (built) => sameSentence(built, it.answer), answer: it.answer
+      }, opts);
+    },
 
-      function draw() {
-        answerArea.innerHTML = "";
-        bank.innerHTML = "";
-        placed.forEach((wi, pos) => {
-          const chip = el("button", "word-chip in-answer", esc(it.words[wi]));
-          chip.type = "button";
-          chip.disabled = locked;
-          chip.addEventListener("click", () => { placed.splice(pos, 1); draw(); });
-          answerArea.appendChild(chip);
-        });
-        it.words.forEach((w, wi) => {
-          const used = placed.indexOf(wi) !== -1;
-          const chip = el("button", "word-chip" + (used ? " placed" : ""), esc(w));
-          chip.type = "button";
-          chip.disabled = used || locked;
-          chip.addEventListener("click", () => { placed.push(wi); draw(); });
-          bank.appendChild(chip);
-        });
-        check.disabled = locked || placed.length !== it.words.length;
-      }
+    scramble(body, card, opts) {
+      const it = card.item;
+      addWordHint(body, it);
+      renderTiles(body, it.letters, {
+        builtLabel: "Tvoje slovo:", bankLabel: "Písmena:", joiner: "", tileClass: "letter-tiles",
+        isRight: (built) => normalize(built) === normalize(it.word), answer: it.word
+      }, opts);
+    },
 
-      check.addEventListener("click", () => {
-        locked = true;
-        const built = placed.map((i) => it.words[i]).join(" ");
-        const ok = sameSentence(built, it.answer);
-        if (opts.reveal) answerArea.classList.add(ok ? "correct" : "incorrect");
-        draw();
-        check.hidden = true;
-        opts.done(ok ? 1 : 0, it.answer, built);
-      });
-      draw();
+    letters(body, card, opts) {
+      const it = card.item;
+      addWordHint(body, it);
+      renderLetterBoxes(body, it, opts);
     },
 
     /**

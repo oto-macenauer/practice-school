@@ -80,7 +80,11 @@ async function answerCurrent(page) {
   } else if (type === "write" || type === "spell") {
     await card.locator(".write-input").fill("abc");
     await card.locator(".write-form button").click();
-  } else if (type === "order") {
+  } else if (type === "letters") {
+    const boxes = card.locator("input.letter-box");
+    for (let i = 0; i < (await boxes.count()); i++) await boxes.nth(i).fill("q");
+    await card.locator("button:has-text('Zkontrolovat')").click();
+  } else if (type === "order" || type === "scramble") {
     const chips = card.locator(".word-bank .word-chip:not(.placed)");
     while (await chips.count()) await chips.first().click();
     await card.locator("button:has-text('Zkontrolovat')").click();

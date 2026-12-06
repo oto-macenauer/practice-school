@@ -11,6 +11,7 @@ const PRECACHE = [
   "js/store.js",
   "js/catalog.js",
   "js/notation.js",
+  "js/vocab.js",
   "js/engine.js",
   "js/print.js",
   "js/legacy-import.js",
