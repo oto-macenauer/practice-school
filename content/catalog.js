@@ -491,6 +491,72 @@ School.CATALOG = [
     "file": "content/5/anglictina/pet-grammar-must-have-to.js"
   },
   {
+    "id": "5-anglictina-pet-grammar-reported-speech",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: nepřímá řeč",
+    "description": "She said she was tired. He told me to… She asked me where I lived. say × tell × ask",
+    "icon": "💬",
+    "file": "content/5/anglictina/pet-grammar-reported-speech.js"
+  },
+  {
+    "id": "5-anglictina-pet-grammar-used-to",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: used to",
+    "description": "dřív (ale už ne): I used to be scared of dogs. didn't use to, Did you use to…?",
+    "icon": "🕰️",
+    "file": "content/5/anglictina/pet-grammar-used-to.js"
+  },
+  {
+    "id": "5-anglictina-pet-grammar-for-since",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: for, since, How long…?",
+    "description": "I've lived here since 2020 / for five years; present perfect × minulý čas, ago",
+    "icon": "⏳",
+    "file": "content/5/anglictina/pet-grammar-for-since.js"
+  },
+  {
+    "id": "5-anglictina-pet-grammar-comparisons",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: porovnávání",
+    "description": "bigger, the most interesting, better / the best, as … as, not as … as, much + 2. stupeň",
+    "icon": "📏",
+    "file": "content/5/anglictina/pet-grammar-comparisons.js"
+  },
+  {
+    "id": "5-anglictina-pet-grammar-future",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: budoucnost",
+    "description": "will × going to × I'm meeting…, nabídky, sliby, Shall we…?",
+    "icon": "🔮",
+    "file": "content/5/anglictina/pet-grammar-future.js"
+  },
+  {
+    "id": "5-anglictina-pet-grammar-indirect-questions",
+    "grade": 5,
+    "subject": "anglictina",
+    "tags": ["pet"],
+    "kind": "lesson",
+    "title": "PET – gramatika: zdvořilé otázky",
+    "description": "Do you know where the station is? Can you tell me what time…? I wonder why…",
+    "icon": "❓",
+    "file": "content/5/anglictina/pet-grammar-indirect-questions.js"
+  },
+  {
     "id": "5-anglictina-pet-mini-test-1",
     "grade": 5,
     "subject": "anglictina",

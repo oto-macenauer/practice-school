@@ -22,7 +22,13 @@ const GRAMMAR = [
   "5-anglictina-pet-grammar-passive",
   "5-anglictina-pet-grammar-ing-or-to",
   "5-anglictina-pet-grammar-relative-clauses",
-  "5-anglictina-pet-grammar-must-have-to"
+  "5-anglictina-pet-grammar-must-have-to",
+  "5-anglictina-pet-grammar-reported-speech",
+  "5-anglictina-pet-grammar-used-to",
+  "5-anglictina-pet-grammar-for-since",
+  "5-anglictina-pet-grammar-comparisons",
+  "5-anglictina-pet-grammar-future",
+  "5-anglictina-pet-grammar-indirect-questions"
 ];
 
 for (const id of GRAMMAR) {
