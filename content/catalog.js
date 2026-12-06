@@ -232,6 +232,56 @@ School.CATALOG = [
     "file": "content/5/anglictina/review1-3-test.js"
   },
   {
+    "id": "5-anglictina-unit4-past-continuous",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "lesson",
+    "title": "Unit 4 – past continuous (I was doing)",
+    "description": "was / were + -ing, otázky a zápory, while × when, past continuous × past simple; slovíčka tidy, fetch, repair…; příběh z Kolumbie a legenda o Mother Mountain",
+    "icon": "📖",
+    "file": "content/5/anglictina/unit4-past-continuous.js"
+  },
+  {
+    "id": "5-anglictina-unit4-time-since-for",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "lesson",
+    "title": "Unit 4 – hodiny, since / for, časová pásma",
+    "description": "quarter past, half past, twenty to…; How long have you…? since × for; time zones, Greenwich, GMT; Nový rok ve světě",
+    "icon": "🕒",
+    "file": "content/5/anglictina/unit4-time-since-for.js"
+  },
+  {
+    "id": "5-anglictina-unit4-test",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "test",
+    "title": "Unit 4 – test: past continuous",
+    "description": "hlavně past continuous (was / were + -ing, while / when); hodiny, since / for, slovíčka, poslech, čtení: Diversicus, Mother Mountain, Time zones",
+    "icon": "📝",
+    "file": "content/5/anglictina/unit4-test.js"
+  },
+  {
+    "id": "5-anglictina-pololetka-unit1-4",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "lesson",
+    "title": "Pololetka – přehled Unit 1–4",
+    "description": "co bude v pololetním testu: past simple (věty, zápory, otázky), too much / too many / not enough, present perfect, past continuous",
+    "icon": "📖",
+    "file": "content/5/anglictina/pololetka-unit1-4.js"
+  },
+  {
+    "id": "5-anglictina-pololetka-unit1-4-test",
+    "grade": 5,
+    "subject": "anglictina",
+    "kind": "test",
+    "title": "Pololetka – souhrnný test Unit 1–4",
+    "description": "past simple, too much / too many / enough, present perfect, past continuous a jejich mix; poslech a čtení",
+    "icon": "📘",
+    "file": "content/5/anglictina/pololetka-unit1-4-test.js"
+  },
+  {
     "id": "5-anglictina-pet-o-zkousce",
     "grade": 5,
     "subject": "anglictina",
